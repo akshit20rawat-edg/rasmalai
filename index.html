@@ -1,0 +1,936 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Love 💗</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: linear-gradient(
+        135deg,
+        #ffe0ec,
+        #f9c4d8,
+        #fce4ec
+    );
+    color: #74364f;
+    overflow-x: hidden;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ff6b9a;
+    font-size: 22px;
+    animation: float 8s linear forwards;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* INTRO SCREEN */
+
+#intro {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.intro-card {
+    background: rgba(255,255,255,0.85);
+    padding: 40px 25px;
+    border-radius: 28px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 10px 40px #c76b9270;
+    border: 2px solid white;
+}
+
+.intro-card h1 {
+    font-size: 38px;
+    color: #d94f83;
+    margin-bottom: 20px;
+}
+
+.intro-card p {
+    font-size: 19px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    align-items: center;
+    min-height: 65px;
+}
+
+button {
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    background: #e96b9a;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+button:hover {
+    transform: scale(1.06);
+    background: #d94f83;
+}
+
+#noBtn {
+    background: #999;
+    position: relative;
+    z-index: 10;
+}
+
+/* SCRAPBOOK */
+
+#scrapbook {
+    display: none;
+    min-height: 100vh;
+    padding: 30px 15px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.heading {
+    font-size: 30px;
+    color: #c74479;
+    margin: 10px 0;
+}
+
+.subtitle {
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+/* BOOK */
+
+.book {
+    max-width: 520px;
+    min-height: 550px;
+    margin: auto;
+    background: #fff8f5;
+    border-radius: 12px;
+    padding: 25px 20px;
+    box-shadow: 0 12px 35px #a94d7060;
+    border: 7px solid #f4c3d2;
+    position: relative;
+    overflow: hidden;
+}
+
+.page-number {
+    font-size: 13px;
+    color: #b77b91;
+    margin-bottom: 20px;
+}
+
+/* HANGING NOTE */
+
+.hanging-note {
+    display: inline-block;
+    background: #ffe0a8;
+    color: #87533b;
+    padding: 13px 22px;
+    font-size: 19px;
+    border-radius: 5px;
+    box-shadow: 3px 5px 8px #00000020;
+    transform: rotate(-3deg);
+    margin: 12px auto 25px;
+    position: relative;
+}
+
+.hanging-note::before {
+    content: "♡";
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #df6b91;
+    font-size: 20px;
+}
+
+/* FOUR PHOTO COLLAGE */
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 420px;
+    margin: auto;
+}
+
+.photo-card {
+    background: white;
+    padding: 7px;
+    box-shadow: 0 4px 12px #00000020;
+    border-radius: 3px;
+    transform: rotate(-2deg);
+}
+
+.photo-card:nth-child(2) {
+    transform: rotate(2deg);
+}
+
+.photo-card:nth-child(3) {
+    transform: rotate(2deg);
+}
+
+.photo-card:nth-child(4) {
+    transform: rotate(-2deg);
+}
+
+.photo-card img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    display: block;
+    background: #f8e5ec;
+}
+
+.photo-card span {
+    display: block;
+    font-family: cursive;
+    font-size: 12px;
+    padding: 7px 2px 3px;
+    color: #b64d79;
+}
+
+/* VIDEO AND FINAL PHOTO */
+
+.media-frame {
+    background: white;
+    padding: 12px;
+    width: 100%;
+    max-width: 390px;
+    margin: auto;
+    box-shadow: 0 5px 18px #00000020;
+    transform: rotate(1deg);
+}
+
+.media-frame img,
+.media-frame video {
+    width: 100%;
+    max-height: 390px;
+    object-fit: contain;
+    display: block;
+    background: #f8e5ec;
+}
+
+.media-caption {
+    padding: 14px 5px 5px;
+    font-family: cursive;
+    color: #a64c72;
+    font-size: 17px;
+}
+
+/* MESSAGE */
+
+.message {
+    margin: 22px auto 5px;
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 380px;
+    color: #8b4966;
+}
+
+/* FINAL PAGE */
+
+.final-title {
+    color: #d94f83;
+    font-size: 34px;
+    margin: 15px 0;
+}
+
+.final-message {
+    font-family: cursive;
+    font-size: 22px;
+    color: #d34e82;
+    line-height: 1.7;
+    margin: 20px 0;
+}
+
+.final-decoration {
+    font-size: 35px;
+    margin: 15px;
+}
+
+/* NAVIGATION */
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.navigation button {
+    padding: 12px 20px;
+}
+
+#counter {
+    font-size: 15px;
+    color: #a64c72;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media(max-width: 480px) {
+
+    .book {
+        padding: 20px 15px;
+        min-height: 480px;
+    }
+
+    .heading {
+        font-size: 25px;
+    }
+
+    .intro-card h1 {
+        font-size: 32px;
+    }
+
+    .photo-card img {
+        height: 125px;
+    }
+
+    .media-frame img,
+    .media-frame video {
+        max-height: 320px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING HEARTS -->
+
+<div id="hearts"></div>
+
+
+<!-- OPENING SCREEN -->
+
+<section id="intro">
+
+    <div class="intro-card">
+
+        <h1>MY LOVE 💗</h1>
+
+        <p>
+            A small thing for youuu 🌷<br>
+            Love you soo muchhh! 💗<br><br>
+
+            I made something special for you.
+            Do you want to see this surprise?
+        </p>
+
+        <div class="buttons">
+
+            <button onclick="startScrapbook()">
+                YESSS 💗
+            </button>
+
+            <button id="noBtn"
+                onpointerenter="moveNo()"
+                onclick="moveNo()">
+                NO 🙃
+            </button>
+
+        </div>
+
+        <p style="font-size:13px; margin-top:25px;">
+            Hehe try your luck, bhonduu 😝
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- SCRAPBOOK -->
+
+<section id="scrapbook">
+
+    <h1 class="heading">
+        Our Little Scrapbook 🌷
+    </h1>
+
+    <p class="subtitle">
+        A little collection of my favourite person 💗
+    </p>
+
+
+    <div class="book">
+
+        <div id="pageNumber" class="page-number">
+            PAGE 1
+        </div>
+
+        <div id="hangingNote" class="hanging-note">
+            My cutie pieee 💗
+        </div>
+
+
+        <div class="media-frame" id="mediaFrame">
+
+            <!-- FOUR PHOTO GRID -->
+
+            <div id="photoGrid" class="photo-grid hidden">
+            </div>
+
+            <!-- SINGLE FINAL PHOTO -->
+
+            <img id="photo"
+                src=""
+                alt="A special memory"
+                class="hidden">
+
+            <!-- VIDEO -->
+
+            <video id="video"
+                controls
+                playsinline
+                class="hidden">
+            </video>
+
+            <div id="mediaCaption" class="media-caption">
+                My favourite person 🌸
+            </div>
+
+        </div>
+
+
+        <p id="message" class="message"></p>
+
+
+        <!-- FINAL MESSAGE -->
+
+        <div id="finalMessage" class="hidden">
+
+            <div class="final-decoration">
+                🌹💗🌻
+            </div>
+
+            <h1 class="final-title">
+                I LOVE YOUUU 💗
+            </h1>
+
+            <p class="final-message">
+
+                My babyyyy, my rasmalai,
+                my sunshine, my everythinggg! 🌻
+
+                <br><br>
+
+                I don't know how to explain
+                how special you are to me.
+
+                <br><br>
+
+                But I hope these little memories
+                make you smile.
+
+                <br><br>
+
+                Always keep smiling,
+                my loveee. 💗
+
+                <br><br>
+
+                Forever your Batman 🦇
+
+            </p>
+
+            <div class="final-decoration">
+                💗🌷💗
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <div class="navigation">
+
+        <button onclick="previousPage()">
+            ❮ Back
+        </button>
+
+        <span id="counter">
+            1 / 11
+        </span>
+
+        <button onclick="nextPage()">
+            Next ❯
+        </button>
+
+    </div>
+
+
+    <!-- MUSIC BUTTON -->
+
+    <div style="margin-top:20px;">
+
+        <button onclick="toggleMusic()" id="musicButton">
+            🎵 Play Music
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- BACKGROUND MUSIC -->
+
+<audio id="music" loop>
+
+    <source src="music/song.mp3" type="audio/mpeg">
+
+</audio>
+
+
+<script>
+
+/* FLOATING HEARTS */
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = ["♡", "♥", "💗", "🌸"][
+        Math.floor(Math.random() * 4)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.animationDuration =
+        (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+
+}
+
+setInterval(createHeart, 700);
+
+
+/* NO BUTTON ESCAPES */
+
+function moveNo() {
+
+    const btn = document.getElementById("noBtn");
+
+    const maxX = Math.max(
+        0,
+        window.innerWidth - btn.offsetWidth - 20
+    );
+
+    const maxY = Math.max(
+        0,
+        window.innerHeight - btn.offsetHeight - 20
+    );
+
+    btn.style.position = "fixed";
+
+    btn.style.left =
+        (10 + Math.random() * maxX) + "px";
+
+    btn.style.top =
+        (10 + Math.random() * maxY) + "px";
+
+}
+
+
+/* START SCRAPBOOK */
+
+function startScrapbook() {
+
+    document.getElementById("intro").style.display = "none";
+
+    document.getElementById("scrapbook").style.display = "block";
+
+    showPage(0);
+
+    const music = document.getElementById("music");
+
+    music.play().then(() => {
+
+        document.getElementById("musicButton").innerText =
+            "🎵 Pause Music";
+
+    }).catch(() => {
+
+        document.getElementById("musicButton").innerText =
+            "🎵 Play Music";
+
+    });
+
+}
+
+
+/* MUSIC */
+
+function toggleMusic() {
+
+    const music = document.getElementById("music");
+
+    const button = document.getElementById("musicButton");
+
+    if (music.paused) {
+
+        music.play();
+
+        button.innerText = "🎵 Pause Music";
+
+    } else {
+
+        music.pause();
+
+        button.innerText = "🎵 Play Music";
+
+    }
+
+}
+
+
+/* SCRAPBOOK PAGES */
+
+const pages = [
+
+    // PAGE 1
+
+    {
+        type: "collage",
+
+        files: [
+            "photo1.jpeg",
+            "photo2.jpeg",
+            "photo3.jpeg",
+            "photo4.jpeg"
+        ],
+
+        note: "My cutie pieee 💗",
+
+        message: "Four little pictures, one very special girl."
+    },
+
+
+    // PAGE 2
+
+    {
+        type: "collage",
+
+        files: [
+            "photo5.jpg",
+            "photo6.jpg",
+            "photo7.jpg",
+            "photo8.jpg"
+        ],
+
+        note: "My rasmalaiii 🍬",
+
+        message: "How can someone be this adorable?"
+    },
+
+
+    // PAGE 3
+
+    {
+        type: "collage",
+
+        files: [
+            "photo9.jpg",
+            "photo10.jpg",
+            "photo11.jpg",
+            "photo12.jpg"
+        ],
+
+        note: "My babyyyy 🌷",
+
+        message: "Every picture has its own little magic."
+    },
+
+
+    // PAGE 4
+
+    {
+        type: "collage",
+
+        files: [
+            "photo13.jpg",
+            "photo14.jpeg",
+            "photo15.jpg",
+            "photo16.jpg"
+        ],
+
+        note: "My sunflower 🌻",
+
+        message: "A little collection of my favourite memories."
+    },
+
+
+    // PAGE 5
+
+    {
+        type: "collage",
+
+        files: [
+            "photo17.jpg",
+            "photo18.jpg",
+            "photo19.jpg",
+            "photo21.jpeg"
+        ],
+
+        note: "My nubbuuu 😝",
+
+        message: "And here's another collection of my favourite girl."
+    },
+
+    // FINAL SAREE PHOTO
+
+    {
+        type: "final",
+
+        file: "photo20.jpeg",
+
+        note: "My beautiful girl 🌹",
+
+        message: "And finally... my favourite pic😝😝😝 muuhhaaaaa.To be continued... because we're not done making memories. 🥹"
+    }
+
+];
+
+
+/* CURRENT PAGE */
+
+let currentPage = 0;
+
+
+/* SHOW PAGE */
+
+function showPage(index) {
+
+    if (index < 0 || index >= pages.length) return;
+
+    currentPage = index;
+
+    const page = pages[index];
+
+    const photo = document.getElementById("photo");
+
+    const video = document.getElementById("video");
+
+    const photoGrid = document.getElementById("photoGrid");
+
+    const note = document.getElementById("hangingNote");
+
+    const message = document.getElementById("message");
+
+    const finalMessage = document.getElementById("finalMessage");
+
+    const mediaCaption = document.getElementById("mediaCaption");
+
+
+    // STOP PREVIOUS VIDEO
+
+    video.pause();
+
+    video.removeAttribute("src");
+
+    video.load();
+
+
+    // RESET EVERYTHING
+
+    photo.classList.add("hidden");
+
+    video.classList.add("hidden");
+
+    photoGrid.classList.add("hidden");
+
+    photoGrid.innerHTML = "";
+
+    finalMessage.classList.add("hidden");
+
+
+    // UPDATE NOTE AND MESSAGE
+
+    note.innerText = page.note;
+
+    message.innerText = page.message;
+
+
+    // PAGE NUMBER
+
+    document.getElementById("pageNumber").innerText =
+        "PAGE " + (index + 1);
+
+    document.getElementById("counter").innerText =
+        (index + 1) + " / " + pages.length;
+
+
+    // FOUR PHOTO COLLAGE
+
+    if (page.type === "collage") {
+
+        photoGrid.classList.remove("hidden");
+
+        page.files.forEach((file, i) => {
+
+            const card = document.createElement("div");
+
+            card.className = "photo-card";
+
+            const img = document.createElement("img");
+
+            img.src = "photos/" + file;
+
+            img.alt = "Memory " + (i + 1);
+
+            const caption = document.createElement("span");
+
+            caption.innerText = "♡ A little memory ♡";
+
+            card.appendChild(img);
+
+            card.appendChild(caption);
+
+            photoGrid.appendChild(card);
+
+        });
+
+        mediaCaption.innerText =
+            "Four little pieces of happiness 💗";
+
+    }
+
+
+
+    // FINAL SAREE PAGE
+
+    if (page.type === "final") {
+
+        photo.src = "photos/" + page.file;
+
+        photo.classList.remove("hidden");
+
+        finalMessage.classList.remove("hidden");
+
+        mediaCaption.innerText =
+            "My favourite saree picture 😝🌹";s
+
+    }
+
+
+    // SMOOTH SCROLL
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+
+/* NEXT PAGE */
+
+function nextPage() {
+
+    if (currentPage < pages.length - 1) {
+
+        showPage(currentPage + 1);
+
+    }
+
+}
+
+
+/* PREVIOUS PAGE */
+
+function previousPage() {
+
+    if (currentPage > 0) {
+
+        showPage(currentPage - 1);
+
+    }
+
+}
+
+
+/* KEYBOARD NAVIGATION */
+
+document.addEventListener("keydown", function(event) {
+
+    if (
+        document.getElementById("scrapbook").style.display !== "block"
+    ) {
+        return;
+    }
+
+    if (event.key === "ArrowRight") {
+
+        nextPage();
+
+    }
+
+    if (event.key === "ArrowLeft") {
+
+        previousPage();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
